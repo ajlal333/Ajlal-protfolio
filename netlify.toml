@@ -39,3 +39,16 @@
   to = "/.netlify/functions/blog-sitemap"
   status = 200
   force = true
+
+# Plain-text guides for AI answer engines and agents (https://llmstxt.org).
+[[redirects]]
+  from = "/llms.txt"
+  to = "/.netlify/functions/llms"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/llms-full.txt"
+  to = "/.netlify/functions/llms?full=1"
+  status = 200
+  force = true

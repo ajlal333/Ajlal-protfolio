@@ -93,6 +93,37 @@ async function collectHtmlFiles(dir) {
   return found;
 }
 
+/**
+ * Everything is open to every crawler. AI search and assistant crawlers are
+ * also named explicitly, so the intent is unambiguous to them and to anyone
+ * reading the file. /llms.txt is the plain-text guide written for them.
+ */
+const AI_CRAWLERS = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'Bingbot',
+  'DuckAssistBot',
+  'meta-externalagent',
+  'MistralAI-User',
+];
+
+function robotsTxt(siteUrl) {
+  const named = AI_CRAWLERS.map((agent) => `User-agent: ${agent}\nAllow: /`).join('\n\n');
+  return (
+    `User-agent: *\nAllow: /\n\n${named}\n\n` +
+    `# Plain-text guide for AI assistants: ${siteUrl}/llms.txt\n` +
+    `Sitemap: ${siteUrl}/sitemap.xml\n`
+  );
+}
+
 async function main() {
   const shellPath = join(DIST, 'blog/post.html');
   const built = await readFile(shellPath, 'utf8').catch(() => {
@@ -144,7 +175,7 @@ export const fallbackPosts = ${JSON.stringify(posts, null, 2)};
 
   await writeFile(
     join(DIST, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+    robotsTxt(SITE_URL),
     'utf8'
   );
 
