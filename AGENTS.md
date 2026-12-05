@@ -9,7 +9,7 @@ Working context for coding agents. This is the current source of truth for the p
 - **Offer ladder (use these exact names, no others):** "Free Automation Audit" (30-minute call plus a one-page plan of the three automations that would save the most time), "First Automation" (USD 1,200, delivered in 2 weeks), "Monthly Support" (USD 250 per month: monitoring, fixes, small changes).
 - **Primary CTA everywhere:** "Book a free automation audit", which opens the booking dialog.
 - **Homepage language:** describe results, not technology. Never use agentic, HITL, MCP, RAG, grounding, evaluators or nodes on the homepage, and name CRM, accounting and tools (Odoo, Zoho, custom-built) only in "Works with your tools". Technical detail belongs in the capabilities PDF. Mention no location.
-- **Retired offer:** `/opportunity-sprint/` still works so old links do not break, but nothing links to it and it is out of the sitemap.
+- **Retired offer:** `/opportunity-sprint/` still works so old links do not break, but nothing links to it, it is out of the sitemap, and it carries `noindex`.
 - **Founder:** Muhammad Ajlal Haider, 4+ years. Keep the years number identical on the site and in the PDF (`scripts/build-credentials.py`).
 - **Build labels:** every build is "Prototype" or "Template" (matching the PDF); none is labeled "Live deployment" unless the user says so. The 30% throughput claim was removed because it had no stated source.
 - **Repo:** https://github.com/ajlal333/Ajlal-protfolio (production branch: `main`)
@@ -65,6 +65,7 @@ Production needs none of this; all env vars are set in Netlify.
 | Blog email signup | `[data-blog-signup]` forms (`src/article.js`) post `kind: 'signup'` to `/api/book-call`, which emails the owner. No list provider. |
 | Analytics | `src/analytics.js` (env-gated PostHog, US host, CDN-loaded, off on localhost) |
 | Shared nav | `src/nav.js` |
+| Search landing pages | `lib/landing-pages.mjs` (copy + `relatedLandingPage`) rendered by `renderLandingPage` in `lib/blog-render.mjs` into static `dist/<slug>/index.html` during `scripts/build-blog-shell.mjs`: `/home-service-automation/`, `/real-estate-automation/`, `/zoho-automation/`, `/odoo-automation/`, `/about/`. Listed in the sitemap. Editing them needs a deploy. |
 | Schema | `supabase/schema.sql`, `supabase/README.md` |
 | Assets | `public/` (favicon, og-cover, workflow demo preview, `founder.jpg`, `LogicFolds_Credentials.pdf`, self-hosted `fonts/`) |
 | Capabilities PDF | `python3 scripts/build-credentials.py` (needs `reportlab` only) writes `public/LogicFolds_Credentials.pdf`; the nav item is called "Capabilities" |
@@ -80,6 +81,8 @@ Posts live in a Supabase `posts` table and are server-rendered per request by Ne
 - If Supabase is unconfigured, paused or down, the functions serve `content/blog-posts.json` and drop the CDN TTL to 60s. Preserve this fallback.
 - The homepage blog strip renders the bundled snapshot first, then refreshes from Supabase with the anon key.
 - The article CTA and rail button open the booking dialog ("Book a free automation audit"). Each article and the index end with an email signup.
+- Each article shows three related articles (same category first) and a link to the matching landing page, picked by `relatedLandingPage` from the post's words. Articles carry BlogPosting and BreadcrumbList JSON-LD.
+- SEO: the homepage carries ProfessionalService (with the three offers) and FAQPage JSON-LD; landing pages carry Service/AboutPage, FAQPage and BreadcrumbList.
 
 ### Booking flow
 
@@ -93,7 +96,7 @@ Posts live in a Supabase `posts` table and are server-rendered per request by Ne
 ## 5. Already set up (do NOT redo)
 
 - **Supabase** project `caefslijpwsnmnumvxie`: `posts` table, RLS verified. Netlify env: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. `.mcp.json` is committed; authenticate the supabase connector per device.
-- **Daily blog routine:** Claude cloud routine "LogicFolds daily blog publisher" (`trig_015cxgmbTSdMzwMeNaWi6Xrw`), 04:00 UTC (09:00 Asia/Karachi). It drafts one post and inserts it through the Supabase MCP connector plus `scripts/validate-draft.mjs`. It is account-level and already running. **Do not create a second scheduler (double-publish).** It is intermittent (connector auth expiry, cloud egress blocks). When it misses a day, publish manually: write a draft, run `node scripts/validate-draft.mjs draft.json`, and execute the printed SQL through the Supabase MCP. The old Codex automation `publish-logicfolds-blog-posts` and the git-based blog flow are obsolete.
+- **Blog routine:** Claude cloud routine "LogicFolds daily blog publisher" (`trig_015cxgmbTSdMzwMeNaWi6Xrw`), Monday, Wednesday and Friday at 04:00 UTC (09:00 Asia/Karachi). Each run targets one long-tail search phrase (title <=60 chars, 140-160 char excerpt, 5-7 question-style sections, 1,200-1,800 words, >=2 verified sources). It drafts one post and inserts it through the Supabase MCP connector plus `scripts/validate-draft.mjs`. It is account-level and already running. **Do not create a second scheduler (double-publish).** It is intermittent (connector auth expiry, cloud egress blocks). When it misses a day, publish manually: write a draft, run `node scripts/validate-draft.mjs draft.json`, and execute the printed SQL through the Supabase MCP. The old Codex automation `publish-logicfolds-blog-posts` and the git-based blog flow are obsolete.
 - **Booking email:** Resend, domain `logicfolds.com` verified. Netlify env: `RESEND_API_KEY`, `BOOKING_TO_EMAIL=ajlalgoraya333@gmail.com`, `BOOKING_FROM_EMAIL=LogicFolds <ajlal@logicfolds.com>`.
 - **Domain email:** free Zoho mailbox `ajlal@logicfolds.com`; DNS on Netlify/NS1 with SPF, DKIM (`zmail._domainkey`) and DMARC (`_dmarc`).
 - **PostHog:** `VITE_POSTHOG_PROJECT_TOKEN` set in Netlify (US cloud). Analytics and session replay are live in production and off on localhost by design.

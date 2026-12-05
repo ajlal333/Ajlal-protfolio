@@ -3081,3 +3081,45 @@ h1 {
     transition: none;
   }
 }
+
+/* Internal links to the search landing pages */
+.lede a,
+.founder-role a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(44, 111, 255, 0.45);
+  text-underline-offset: 3px;
+}
+
+.lede a:hover,
+.founder-role a:hover {
+  color: var(--blue);
+}
+
+.outcome-stats strong a {
+  color: inherit;
+}
+
+.outcome-stats strong a:hover {
+  color: var(--blue);
+}
+
+.home-footer-links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  padding: 0 16px 18px;
+}
+
+.home-footer-links a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home-footer-links a:hover {
+  color: var(--blue);
+}

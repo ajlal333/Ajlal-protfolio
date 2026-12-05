@@ -19,6 +19,9 @@
 
 import { readFile, writeFile, rm, readdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
+import { mkdir } from 'node:fs/promises';
+import { renderLandingPage } from '../lib/blog-render.mjs';
+import { LANDING_PAGES } from '../lib/landing-pages.mjs';
 
 const DIST = resolve('dist');
 const FALLBACK_SITE_URL = 'https://logicfolds.com';
@@ -127,6 +130,18 @@ export const fallbackPosts = ${JSON.stringify(posts, null, 2)};
   await rm(shellPath, { force: true });
   await rm(join(DIST, 'blog'), { recursive: true, force: true });
 
+  // Search landing pages are static: rendered once here with the blog shell.
+  const landingShell = { ...assets, nav, footer, dialog };
+  for (const landing of LANDING_PAGES) {
+    const dir = join(DIST, landing.slug);
+    await mkdir(dir, { recursive: true });
+    await writeFile(
+      join(dir, 'index.html'),
+      renderLandingPage(landing, { siteUrl: SITE_URL, shell: landingShell }),
+      'utf8'
+    );
+  }
+
   await writeFile(
     join(DIST, 'robots.txt'),
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
@@ -142,7 +157,7 @@ export const fallbackPosts = ${JSON.stringify(posts, null, 2)};
 
   console.log(
     `Built blog shell (${posts.length} fallback post${posts.length === 1 ? '' : 's'}) ` +
-      `and robots.txt for ${SITE_URL}.`
+      `${LANDING_PAGES.length} landing pages and robots.txt for ${SITE_URL}.`
   );
 }
 

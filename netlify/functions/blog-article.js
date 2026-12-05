@@ -97,7 +97,7 @@ export async function handler(event) {
     });
   }
 
-  return html(200, renderArticlePage(post, { siteUrl, shell }), {
+  return html(200, renderArticlePage(post, { siteUrl, shell, posts }), {
     // Fall back to a short TTL when the database was unreachable, so a stale
     // response cannot get pinned into the CDN for a week.
     'Netlify-CDN-Cache-Control': source === 'supabase' ? CDN_CACHE : 'public, s-maxage=60',
