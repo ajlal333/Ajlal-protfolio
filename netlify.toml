@@ -49,6 +49,6 @@
 
 [[redirects]]
   from = "/llms-full.txt"
-  to = "/.netlify/functions/llms?full=1"
+  to = "/.netlify/functions/llms-full"
   status = 200
   force = true

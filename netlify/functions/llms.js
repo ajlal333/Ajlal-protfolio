@@ -1,15 +1,14 @@
 /**
- * Serves /llms.txt and /llms-full.txt (netlify.toml passes ?full=1 for the
- * latter). Built from the database so new articles appear without a deploy.
+ * Serves /llms.txt (latest 30 articles). /llms-full.txt is llms-full.js.
+ * Built from the database so new articles appear without a deploy.
  */
 
 import { renderLlmsTxt } from '../../lib/llms-render.mjs';
 import { loadPosts, resolveSiteUrl } from '../../lib/blog-source.mjs';
 import { fallbackPosts } from '../../lib/blog-shell.generated.mjs';
 
-export async function handler(event) {
+export async function handler() {
   const siteUrl = resolveSiteUrl(process.env);
-  const full = event.queryStringParameters?.full === '1';
   const { posts, source, error } = await loadPosts({ fallbackPosts });
 
   if (error) {
@@ -27,6 +26,6 @@ export async function handler(event) {
           : 'public, s-maxage=60',
       'Netlify-Cache-Tag': 'blog,llms',
     },
-    body: renderLlmsTxt(posts, siteUrl, { full }),
+    body: renderLlmsTxt(posts, siteUrl),
   };
 }

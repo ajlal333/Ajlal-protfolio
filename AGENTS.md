@@ -65,7 +65,7 @@ Production needs none of this; all env vars are set in Netlify.
 | Blog email signup | `[data-blog-signup]` forms (`src/article.js`) post `kind: 'signup'` to `/api/book-call`, which emails the owner. No list provider. |
 | Analytics | `src/analytics.js` (env-gated PostHog, US host, CDN-loaded, off on localhost) |
 | Shared nav | `src/nav.js` |
-| AI answer engines | `/llms.txt` and `/llms-full.txt` (llmstxt.org format) served by `netlify/functions/llms.js` from `lib/llms-render.mjs`, so new articles appear without a deploy. `robots.txt` (written by `scripts/build-blog-shell.mjs`) names the AI crawlers explicitly as allowed. Blog sections whose heading ends in `?` become FAQPage data automatically. |
+| AI answer engines | `/llms.txt` and `/llms-full.txt` (llmstxt.org format) served by `netlify/functions/llms.js` and `llms-full.js` from `lib/llms-render.mjs`, so new articles appear without a deploy. `robots.txt` (written by `scripts/build-blog-shell.mjs`) names the AI crawlers explicitly as allowed. Blog sections whose heading ends in `?` become FAQPage data automatically. |
 | Search landing pages | `lib/landing-pages.mjs` (copy + `relatedLandingPage`) rendered by `renderLandingPage` in `lib/blog-render.mjs` into static `dist/<slug>/index.html` during `scripts/build-blog-shell.mjs`: `/home-service-automation/`, `/real-estate-automation/`, `/zoho-automation/`, `/odoo-automation/`, `/about/`. Listed in the sitemap. Editing them needs a deploy. |
 | Schema | `supabase/schema.sql`, `supabase/README.md` |
 | Assets | `public/` (favicon, og-cover, workflow demo preview, `founder.jpg`, `LogicFolds_Credentials.pdf`, self-hosted `fonts/`) |
