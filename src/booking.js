@@ -1,3 +1,5 @@
+import { track } from './analytics.js';
+
 const bookingRecipient = 'ajlal@logicfolds.com';
 
 function buildFallbackMailto(payload) {
@@ -73,7 +75,10 @@ export function initializeBooking({ defaultService = '' } = {}) {
     formStatus.dataset.tone = tone;
   }
 
-  function openBookingDialog() {
+  function openBookingDialog(event) {
+    track('booking_opened', {
+      placement: event?.currentTarget?.closest('nav') ? 'nav' : event?.currentTarget?.closest('section[id]')?.id || 'page',
+    });
     if (typeof bookingDialog.showModal === 'function') {
       bookingDialog.showModal();
     } else {
@@ -144,6 +149,7 @@ export function initializeBooking({ defaultService = '' } = {}) {
         throw new Error(details.error || 'Booking email service unavailable');
       }
 
+      track('booking_submitted', { service: payload.service || 'Free Automation Audit' });
       bookingForm.reset();
       if (defaultService && serviceField) serviceField.value = defaultService;
       setFormStatus('');

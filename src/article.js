@@ -1,7 +1,7 @@
 import './blog.css';
 import { initializeBooking } from './booking.js';
 import { initializeNavMenu } from './nav.js';
-import { initAnalytics } from './analytics.js';
+import { initAnalytics, track } from './analytics.js';
 
 initAnalytics();
 
@@ -90,6 +90,7 @@ document.querySelectorAll('[data-blog-signup]').forEach((form) => {
         return;
       }
 
+      track('blog_signup_submitted');
       form.reset();
       setStatus('Thanks. You are on the list.', 'success');
     } catch {

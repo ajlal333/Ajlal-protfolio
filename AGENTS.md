@@ -63,7 +63,7 @@ Production needs none of this; all env vars are set in Netlify.
 | Retired Opportunity Sprint | `opportunity-sprint/index.html`, `src/opportunity-sprint.{js,css}` (kept for old links only) |
 | Blog categories and byline | `lib/blog-source.mjs` folds the 26+ stored categories into 7 for display and bylines every post to the founder, so database rows are untouched |
 | Blog email signup | `[data-blog-signup]` forms (`src/article.js`) post `kind: 'signup'` to `/api/book-call`, which emails the owner. No list provider. |
-| Analytics | `src/analytics.js` (env-gated PostHog, US host, CDN-loaded, off on localhost) |
+| Analytics | `src/analytics.js` (env-gated PostHog, US host, CDN-loaded, off on localhost). `track()` sends `booking_opened`, `booking_submitted`, `capabilities_pdf_opened` and `blog_signup_submitted` with no form contents. Visiting any page with `?internal=1` stops tracking in that browser (localStorage `lf_internal`); `?internal=0` undoes it. |
 | Shared nav | `src/nav.js` |
 | AI answer engines | `/llms.txt` and `/llms-full.txt` (llmstxt.org format) served by `netlify/functions/llms.js` and `llms-full.js` from `lib/llms-render.mjs`, so new articles appear without a deploy. `robots.txt` (written by `scripts/build-blog-shell.mjs`) names the AI crawlers explicitly as allowed. Blog sections whose heading ends in `?` become FAQPage data automatically. |
 | Search landing pages | `lib/landing-pages.mjs` (copy + `relatedLandingPage`) rendered by `renderLandingPage` in `lib/blog-render.mjs` into static `dist/<slug>/index.html` during `scripts/build-blog-shell.mjs`: `/home-service-automation/`, `/real-estate-automation/`, `/zoho-automation/`, `/odoo-automation/`, `/about/`. Listed in the sitemap. Editing them needs a deploy. |
