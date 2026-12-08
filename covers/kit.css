@@ -1,0 +1,24 @@
+.abs{position:absolute}
+.eye{font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.07em;text-transform:uppercase}
+.h{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.sub{font-size:14px;color:var(--muted);line-height:1.4}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none;background:var(--blue-soft);color:var(--blue)}
+.av.g{background:var(--green-soft);color:var(--green)}.av.a{background:var(--amber-soft);color:var(--amber)}.av.d{background:var(--cream2);color:var(--nav)}.av.r{background:var(--red-soft);color:var(--red)}
+.ph-head{padding:50px 20px 12px;text-align:center;background:#fff;border-bottom:1px solid var(--line)}
+.ph-head .av{margin:0 auto 6px}
+.ph-head b{font-size:14px}
+.thread{padding:16px 14px;display:grid;gap:10px;align-content:start}
+.when{font-size:11px;font-weight:800;color:var(--soft);text-align:center;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+.bub{max-width:86%;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.4}
+.bub.me{justify-self:end;background:var(--blue);color:#fff;border-color:var(--blue);border-radius:18px 18px 6px 18px;font-weight:600}
+.bub a{color:var(--blue);font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:16px}
+.btn.g{background:var(--green)}.btn.o{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{display:block;font-size:16px}.row small{font-size:13px;color:var(--muted)}
+.row .tag{margin-left:auto;font-size:11px;padding:4px 9px;flex:none}
+.chk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:900;flex:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;box-shadow:0 10px 24px -12px rgba(20,20,40,.2)}
+svg.wire{position:absolute;inset:0;width:1200px;height:630px;pointer-events:none}

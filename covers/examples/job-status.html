@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.phone{left:120px;top:90px;height:450px;width:300px;transform:rotate(-3deg)}
+.trk{padding:18px 18px 0}
+.tech{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.tech b{display:block;font-size:15px}.tech small{font-size:12px;color:var(--muted)}
+.eta{margin:14px 0 6px;font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.big{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.st{display:grid;gap:0;margin-top:16px}
+.s{display:flex;align-items:center;gap:12px;position:relative;padding:9px 0;font-size:15px;font-weight:700;color:#a8a399}
+.s:not(:last-child)::after{content:"";position:absolute;left:10px;top:31px;height:18px;width:2px;background:#ddd8cc}
+.s.done{color:var(--ink)}.s.done::after{background:var(--green)}
+.s.now{color:var(--blue)}
+.b{width:22px;height:22px;border-radius:50%;border:2px solid #ddd8cc;background:#fff;flex:none;display:grid;place-items:center;font-size:11px;font-weight:900}
+.s.done .b{background:var(--green);border-color:var(--green);color:#fff}
+.s.now .b{border-color:var(--blue);box-shadow:0 0 0 5px var(--blue-soft)}
+.s.now .b::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.feed{left:560px;top:150px;width:520px;padding:24px 26px}
+.feed .eye{margin-bottom:6px}
+.ev{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev time{font-size:13px;font-weight:800;color:var(--soft);width:58px;flex:none}
+.ev b{font-size:16px}
+.ev .tag{margin-left:auto;font-size:11px;padding:4px 9px;flex:none}
+</style></head><body>
+<div class="phone abs"><div class="screen"><div class="notch"></div>
+  <div class="trk" style="padding-top:54px">
+    <div class="tech"><div class="av g">S</div><div><b>Sam, your electrician</b><small>Rewire, kitchen sockets</small></div></div>
+    <div class="eta">Arriving around</div>
+    <div class="big">2:40 pm</div>
+    <div class="st">
+      <div class="s done"><span class="b">&#10003;</span>Booked</div>
+      <div class="s done"><span class="b">&#10003;</span>Parts ready</div>
+      <div class="s now"><span class="b"></span>On the way</div>
+      <div class="s"><span class="b"></span>Arrived</div>
+      <div class="s"><span class="b"></span>Job done</div>
+    </div>
+  </div>
+</div></div>
+<div class="card abs feed">
+  <div class="eye">Updates sent automatically</div>
+  <div class="ev"><time>Mon</time><b>Booking confirmed</b><span class="tag green">Sent</span></div>
+  <div class="ev"><time>Wed</time><b>Parts arrived, date fixed</b><span class="tag green">Sent</span></div>
+  <div class="ev"><time>2:05 pm</time><b>Sam is on the way</b><span class="tag blue">Just now</span></div>
+  <div class="ev"><time>Later</time><b style="color:var(--muted)">Job done, invoice attached</b><span class="tag" style="color:var(--soft);background:var(--cream2)">Queued</span></div>
+</div>
+<div class="pill abs" style="left:760px;top:470px"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 6h14v9H9l-4 4z" stroke="#2c6fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>No more &ldquo;where are you?&rdquo; calls</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

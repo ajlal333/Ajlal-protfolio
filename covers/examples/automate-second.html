@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.first{left:80px;top:210px;width:330px;padding:24px 26px}
+.first .h{margin:10px 0 6px;font-size:21px}
+.first .stat{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:var(--green)}
+.opt{left:610px;width:470px;padding:18px 22px;display:flex;align-items:center;gap:16px}
+.opt .num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--cream2)}
+.opt b{display:block;font-size:17px}.opt small{font-size:13px;color:var(--muted)}
+.opt .tag{margin-left:auto;font-size:11px;padding:4px 9px;flex:none}
+.opt.pick{border:2px solid var(--blue);box-shadow:0 0 0 6px var(--blue-soft),0 30px 60px -20px rgba(20,20,40,.22)}
+.opt.pick .num{background:var(--blue-soft)}
+.opt.dim{opacity:.62;box-shadow:0 10px 24px -14px rgba(20,20,40,.18)}
+.o1{top:96px}.o2{top:256px}.o3{top:416px}
+</style></head><body>
+<div class="card abs first">
+  <span class="tag green">Automation 1 &middot; Live</span>
+  <div class="h">Invoices go out when the job is done</div>
+  <div class="sub">Running smoothly for six weeks</div>
+  <div class="stat"><span class="chk">&#10003;</span>Ready for the next one</div>
+</div>
+<svg class="wire">
+  <path d="M412 300 C 500 300, 520 145, 606 145" stroke="#c9c5bb" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round" fill="none"/>
+  <path d="M412 300 C 500 300, 520 305, 606 305" stroke="#2c6fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M412 300 C 500 300, 520 465, 606 465" stroke="#c9c5bb" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round" fill="none"/>
+  <circle cx="412" cy="300" r="7" fill="#2c6fff"/>
+</svg>
+<div class="card abs opt dim o1"><div class="num"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#2c2926" stroke-width="2" fill="none"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#2c2926" stroke-width="2" stroke-linecap="round"/></svg></div><div><b>Appointment reminders</b><small>Different team, new tools</small></div><span class="tag amber">Later</span></div>
+<div class="card abs opt pick o2"><div class="num"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M5 12a7 7 0 1 0 14 0 7 7 0 0 0-14 0z" stroke="#2c6fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 9v3l2 2" stroke="#2c6fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><div><b>Payment reminders</b><small>Uses the invoices you already send</small></div><span class="tag blue">Next</span></div>
+<div class="card abs opt dim o3"><div class="num"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" stroke="#2c2926" stroke-width="2" stroke-linecap="round"/></svg></div><div><b>Weekly report</b><small>Needs data from three tools</small></div><span class="tag amber">Later</span></div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

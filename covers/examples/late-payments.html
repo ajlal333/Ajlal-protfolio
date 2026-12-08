@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.inv{left:80px;top:150px;width:320px;padding:26px 28px;transform:rotate(-2deg)}
+.inv .top{display:flex;justify-content:space-between;align-items:center}
+.inv .amt{font-size:38px;font-weight:900;letter-spacing:-.02em;margin:16px 0 4px}
+.inv .ln{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-top:1px solid var(--line);color:var(--muted)}
+.inv .ln b{color:var(--ink)}
+.stamp{position:absolute;right:20px;top:92px;transform:rotate(-12deg);border:3px solid var(--green);color:var(--green);border-radius:10px;padding:4px 12px;font-size:22px;font-weight:900;letter-spacing:.08em;background:rgba(255,255,255,.85)}
+.seq{left:500px;top:70px;width:600px}
+.m{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:20px}
+.m:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:2px;width:2px;background:repeating-linear-gradient(#cfcabd 0 4px,transparent 4px 9px)}
+.m .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;border:1px solid var(--line);box-shadow:0 8px 16px -10px rgba(0,0,0,.25)}
+.m .c{flex:1;padding:14px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 36px -22px rgba(20,20,40,.25)}
+.m .c .w{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.m .c p{font-size:15px;line-height:1.4;margin-top:4px}
+.m.paid .c{background:var(--green-soft);border-color:#bfe5d3}
+.m.paid .c p{color:var(--green);font-weight:800}
+.m.skip .c{background:transparent;box-shadow:none;border-style:dashed}
+.m.skip .c p{color:#a8a399;text-decoration:line-through}
+</style></head><body>
+<div class="card abs inv">
+  <div class="top"><span class="eye">Invoice #2187</span><span class="tag red">Overdue</span></div>
+  <div class="amt">$640.00</div>
+  <div class="sub">Harbour Cafe</div>
+  <div class="ln" style="margin-top:14px"><span>Due</span><b>1 March</b></div>
+  <div class="ln"><span>Paid</span><b>12 March</b></div>
+  <div class="stamp">PAID</div>
+</div>
+<div class="abs seq">
+  <div class="m"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18v12H3z" stroke="#2c6fff" stroke-width="2" fill="none"/><path d="m3 7 9 6 9-6" stroke="#2c6fff" stroke-width="2" fill="none"/></svg></span><div class="c"><span class="w">3 days late</span><p>Hi, just a friendly reminder that invoice #2187 is due. <span style="color:var(--blue);font-weight:800">Pay online</span></p></div></div>
+  <div class="m"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18v12H3z" stroke="#2c6fff" stroke-width="2" fill="none"/><path d="m3 7 9 6 9-6" stroke="#2c6fff" stroke-width="2" fill="none"/></svg></span><div class="c"><span class="w">10 days late</span><p>Invoice #2187 is still open. Is anything wrong with it?</p></div></div>
+  <div class="m paid"><span class="ic" style="background:var(--green);border-color:var(--green)"><svg width="20" height="20" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="c"><span class="w" style="color:var(--green)">Day 11</span><p>Paid. Reminders stopped.</p></div></div>
+  <div class="m skip"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18v12H3z" stroke="#c9c5bb" stroke-width="2" fill="none"/></svg></span><div class="c"><span class="w">20 days late</span><p>Final reminder</p></div></div>
+</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

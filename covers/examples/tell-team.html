@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.chat{left:80px;top:120px;width:600px;padding:0;overflow:hidden}
+.chat .top{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px}
+.chat .top span{color:var(--soft)}
+.msg{display:flex;gap:14px;padding:20px 22px 22px}
+.msg .name{font-size:15px;font-weight:800}.msg .name small{font-weight:600;color:var(--soft);font-size:12px;margin-left:6px}
+.msg p{font-size:16px;line-height:1.5;margin-top:6px;color:#222}
+.msg ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.msg li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;padding:10px 12px;border-radius:12px;background:var(--cream2)}
+.msg li i{font-style:normal;font-size:12px;font-weight:900;color:var(--blue);background:var(--blue-soft);border-radius:8px;padding:3px 8px;flex:none}
+.reacts{display:flex;gap:8px;margin-top:14px}
+.reacts span{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700}
+.reply{left:720px;width:380px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.reply b{font-size:14px}.reply p{font-size:14px;line-height:1.45;margin-top:3px;color:#333}
+.r1{top:170px;transform:rotate(2deg)}.r2{top:320px;transform:rotate(-1.5deg)}
+.go{left:760px;top:470px}
+</style></head><body>
+<div class="card abs chat">
+  <div class="top"><span>#</span>team</div>
+  <div class="msg">
+    <div class="av">O</div>
+    <div>
+      <div class="name">Owner<small>Thursday</small></div>
+      <p>From Monday, invoices go out automatically when a job is marked done. Here's what changes for you:</p>
+      <ul>
+        <li><i>You</i>Mark each job done before you leave site</li>
+        <li><i>Office</i>Check one short list of exceptions each morning</li>
+        <li><i>Nobody</i>Types invoices on Friday night any more</li>
+      </ul>
+      <div class="reacts"><span>&#128077; 6</span><span>&#128588; 3</span></div>
+    </div>
+  </div>
+</div>
+<div class="card abs reply r1"><div class="av g">M</div><div><b>Maria</b><p>What if I forget to mark it done?</p></div></div>
+<div class="card abs reply r2"><div class="av">O</div><div><b>Owner</b><p>You'll get a reminder at 6 pm, and the office sees it on the list.</p></div></div>
+<div class="pill abs go"><span class="chk">&#10003;</span>Everyone knows before it goes live</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.book{top:150px;width:400px;padding:22px 24px}
+.book.l{left:70px;transform:rotate(-1.5deg)}
+.book.r{left:730px;transform:rotate(1.5deg)}
+.book .eye{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:11px 6px;border-top:1px solid var(--line)}
+tr:first-child td{border-top:0}
+td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+td:first-child{color:var(--muted);font-weight:700;width:64px}
+tr.bad td{background:var(--amber-soft)}
+tr.bad td:first-child{border-radius:10px 0 0 10px}tr.bad td:last-child{border-radius:0 10px 10px 0;color:var(--amber)}
+.mid{left:470px;top:300px;width:260px;padding:20px;text-align:center;z-index:2}
+.mid .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:var(--amber-soft);display:grid;place-items:center}
+.mid b{display:block;font-size:18px}
+.mid small{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+.mid .tag{margin-top:12px}
+</style></head><body>
+<div class="card abs book l">
+  <div class="eye"><span class="dot" style="background:var(--blue)"></span>Sales system</div>
+  <table>
+    <tr><td>#1041</td><td>Harbour Cafe</td><td>$860.00</td></tr>
+    <tr><td>#1042</td><td>Greenway Lettings</td><td>$1,200.00</td></tr>
+    <tr class="bad"><td>#1043</td><td>North Dental</td><td>$540.00</td></tr>
+    <tr><td>#1044</td><td>Bloom Florists</td><td>$310.00</td></tr>
+  </table>
+</div>
+<div class="card abs book r">
+  <div class="eye"><span class="dot" style="background:var(--green)"></span>Accounts</div>
+  <table>
+    <tr><td>#1041</td><td>Harbour Cafe</td><td>$860.00</td></tr>
+    <tr><td>#1042</td><td>Greenway Lettings</td><td>$1,200.00</td></tr>
+    <tr class="bad"><td>#1043</td><td>North Dental</td><td>$450.00</td></tr>
+    <tr><td>#1044</td><td>Bloom Florists</td><td>$310.00</td></tr>
+  </table>
+</div>
+<div class="card abs mid">
+  <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="#a15c07" stroke-width="2.4" fill="none"/><path d="m16 16 5 5" stroke="#a15c07" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+  <b>Mismatch found</b>
+  <small>Invoice #1043 differs by $90.00</small>
+  <span class="tag amber">Sent for review</span>
+</div>
+<div class="pill abs" style="left:520px;top:500px"><span class="chk">&#10003;</span>Checked every night</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

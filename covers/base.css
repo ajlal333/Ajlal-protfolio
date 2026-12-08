@@ -1,0 +1,18 @@
+@font-face{font-family:"Manrope";font-weight:200 800;font-display:block;src:url("../public/fonts/manrope-latin.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:block;src:url("../public/fonts/dm-sans-latin.woff2") format("woff2")}
+:root{--cream:#fcfbf3;--cream2:#f3f0e8;--ink:#181818;--muted:#6a6a6a;--soft:#9a958a;--blue:#2c6fff;--blue-soft:#eef4ff;--nav:#2c2926;--line:rgba(0,0,0,.08);--green:#12805c;--green-soft:#e6f5ee;--red:#b42318;--red-soft:#fff1ef;--amber:#a15c07;--amber-soft:#fff6e5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:"Manrope","DM Sans",Arial,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(24,24,24,.07) 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 85%)}
+.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 60px -20px rgba(20,20,40,.18),0 8px 20px rgba(0,0,0,.05)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tag.green{color:var(--green);background:var(--green-soft)}.tag.red{color:var(--red);background:var(--red-soft)}.tag.blue{color:var(--blue);background:var(--blue-soft)}.tag.amber{color:var(--amber);background:var(--amber-soft)}
+.phone{width:290px;height:560px;border-radius:46px;background:var(--nav);padding:12px;box-shadow:0 40px 70px -20px rgba(20,20,40,.35)}
+.screen{width:100%;height:100%;border-radius:36px;background:#f6f5f0;overflow:hidden;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:var(--nav)}
+
+.mark{position:absolute;right:34px;bottom:22px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--ink)}
+.mark i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-style:normal;font-size:11px;font-weight:900}
+.check{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:900;flex:none}

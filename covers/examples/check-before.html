@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.task{left:90px;top:200px;width:340px;padding:26px 28px;transform:rotate(-2deg)}
+.task .h{margin:12px 0 6px;font-size:24px}
+.task .freq{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.task .freq span{padding:7px 12px;border-radius:10px;background:var(--cream2);font-size:13px;font-weight:700}
+.tests{left:520px;top:80px;width:590px;padding:26px 28px}
+.tests .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.t{display:flex;align-items:center;gap:16px;padding:15px 0;border-top:1px solid var(--line)}
+.t .q{flex:1}
+.t b{font-size:17px;display:block}.t small{font-size:13px;color:var(--muted)}
+.yn{display:flex;gap:6px}
+.yn span{width:52px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--cream2);color:#b3ad9f}
+.yn .y{background:var(--green);color:#fff}
+.yn .n{background:var(--amber);color:#fff}
+.verdict{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:16px}
+</style></head><body>
+<div class="card abs task">
+  <span class="eye">Task under review</span>
+  <div class="h">Sending job invoices</div>
+  <div class="sub">Done by the office, by hand</div>
+  <div class="freq"><span>~40 a week</span><span>Same steps</span><span>Takes Friday afternoon</span></div>
+</div>
+<svg class="wire"><path d="M436 320 C 470 320, 480 300, 516 300" stroke="#2c6fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/></svg>
+<div class="card abs tests">
+  <div class="top"><div class="h">Is it worth automating?</div></div>
+  <div class="t"><div class="q"><b>Does it happen often?</b><small>Weekly or more</small></div><div class="yn"><span class="y">Yes</span><span>No</span></div></div>
+  <div class="t"><div class="q"><b>Are the steps the same each time?</b><small>Few judgement calls</small></div><div class="yn"><span class="y">Yes</span><span>No</span></div></div>
+  <div class="t"><div class="q"><b>Is the information already digital?</b><small>Not on paper or in someone's head</small></div><div class="yn"><span class="y">Yes</span><span>No</span></div></div>
+  <div class="t"><div class="q"><b>Is a mistake easy to undo?</b><small>Low risk if it goes wrong</small></div><div class="yn"><span>Yes</span><span class="n">Partly</span></div></div>
+  <div class="verdict"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2c6fff"/><path d="m7 12 3.5 3.5L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Good candidate, with a review step</div>
+</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

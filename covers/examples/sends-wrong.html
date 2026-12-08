@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.alert{left:84px;top:205px;width:430px;padding:28px;transform:rotate(-2deg);border:1.5px solid #f3c9c3}
+.alert .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.alert .ic{width:44px;height:44px;border-radius:14px;background:var(--red-soft);display:grid;place-items:center}
+.alert .h{font-size:24px}
+.mail{margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--cream2);font-size:14px;line-height:1.5}
+.mail s{color:var(--red);font-weight:800;text-decoration-thickness:2px}
+.mail b{font-weight:800}
+.plan{left:586px;top:122px;width:520px;padding:30px 32px}
+.plan .eye{margin-bottom:18px}
+.step{display:flex;gap:16px;position:relative;padding-bottom:22px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:4px;width:2px;background:var(--line)}
+.n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none;background:var(--cream2);color:var(--nav)}
+.n.done{background:var(--green);color:#fff}
+.n.now{background:var(--blue);color:#fff;box-shadow:0 0 0 6px var(--blue-soft)}
+.step b{display:block;font-size:18px;margin-top:6px}
+.step small{font-size:14px;color:var(--muted)}
+</style></head><body>
+<div class="card abs alert">
+  <div class="top"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z" fill="#b42318"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#fff"/><rect x="11" y="16.5" width="2" height="2" rx="1" fill="#fff"/></svg></div><span class="tag red">Something went wrong</span></div>
+  <div class="h">Old price sent to 3 customers</div>
+  <div class="mail">Your quote for gutter cleaning:<br><s>$140.00</s>&nbsp; should have been <b>$120.00</b></div>
+</div>
+<div class="card abs plan">
+  <div class="eye">What happens next</div>
+  <div class="step"><span class="n done">&#10003;</span><div><b>Automation paused</b><small>Nothing else goes out until it is checked</small></div></div>
+  <div class="step"><span class="n done">&#10003;</span><div><b>Correction sent to the 3 customers</b><small>A short apology with the right price</small></div></div>
+  <div class="step"><span class="n now">3</span><div><b>Cause found and fixed</b><small>Price list updated and tested</small></div></div>
+  <div class="step"><span class="n">4</span><div><b>Switched back on</b><small>With a check added for next time</small></div></div>
+</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

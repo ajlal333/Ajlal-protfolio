@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><style>
+.side{position:absolute;top:70px;bottom:92px;border-radius:30px}
+.before{left:46px;width:400px;background:var(--cream2);border:1.5px dashed rgba(0,0,0,.14)}
+.after{left:486px;right:46px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(20,20,40,.16)}
+.side>.tag{position:absolute;top:22px;left:24px}
+.mini{position:absolute;width:290px;padding:16px 18px;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 24px -12px rgba(0,0,0,.18)}
+.mini h5{font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
+.f{height:30px;border-radius:9px;background:var(--cream);border:1px solid var(--line);margin-top:7px;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;color:#444}
+.f.typo{color:var(--red);background:var(--red-soft);border-color:#f5c2bc}
+.cursor{display:inline-block;width:2px;height:15px;background:var(--ink);margin-left:2px;vertical-align:middle}
+.again{position:absolute;left:150px;top:268px;font-size:13px;font-weight:800;color:var(--red);display:flex;align-items:center;gap:6px}
+.form{position:absolute;left:36px;top:96px;width:280px;padding:20px}
+.form h5{font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.07em;text-transform:uppercase}
+.form h3{font-size:21px;margin:6px 0 10px}
+.form .f{height:34px;font-size:14px}
+.once{margin-top:14px;height:42px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.wires{position:absolute;left:316px;top:96px}
+.dest{position:absolute;right:30px;width:230px;padding:16px 18px}
+.dest .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dest b{font-size:16px}
+.dest .f{height:28px;font-size:12.5px}
+.d1{top:84px}.d2{top:262px}
+</style></head><body>
+<div class="side before">
+  <span class="tag red">Before</span>
+  <div class="mini" style="left:30px;top:74px;transform:rotate(-2deg)">
+    <h5>Sales system</h5>
+    <div class="f">Jordan Lee</div>
+    <div class="f">jordan@example.com</div>
+  </div>
+  <div class="again"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" fill="none" stroke="#b42318" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Typed again</div>
+  <div class="mini" style="left:80px;top:300px;transform:rotate(1.5deg)">
+    <h5>Accounts system</h5>
+    <div class="f">Jordan Lee</div>
+    <div class="f typo">jordan@exmaple.com<span class="cursor"></span></div>
+  </div>
+</div>
+<div class="side after">
+  <span class="tag green">After</span>
+  <div class="card form">
+    <h5>New customer</h5>
+    <h3>Entered once</h3>
+    <div class="f">Jordan Lee</div>
+    <div class="f">jordan@example.com</div>
+    <div class="f">14 Elm Street</div>
+    <div class="once">Save</div>
+  </div>
+  <svg class="wires" width="140" height="330" viewBox="0 0 140 330" fill="none">
+    <path d="M0 150 C 70 150, 60 50, 140 50" stroke="#2c6fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <path d="M0 150 C 70 150, 60 228, 140 228" stroke="#2c6fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="0" cy="150" r="7" fill="#2c6fff"/>
+  </svg>
+  <div class="card dest d1"><div class="hd"><b>Sales</b><span class="tag green" style="font-size:11px;padding:3px 9px">&#10003; Match</span></div><div class="f">Jordan Lee</div><div class="f">jordan@example.com</div></div>
+  <div class="card dest d2"><div class="hd"><b>Accounts</b><span class="tag green" style="font-size:11px;padding:3px 9px">&#10003; Match</span></div><div class="f">Jordan Lee</div><div class="f">jordan@example.com</div></div>
+</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

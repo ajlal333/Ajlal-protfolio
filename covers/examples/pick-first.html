@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.board{left:250px;top:50px;width:700px;height:520px;padding:0}
+.plot{position:absolute;left:90px;top:40px;right:40px;bottom:80px}
+.q{position:absolute;width:50%;height:50%;border:1px dashed #e2ddd2}
+.q.tr{right:0;top:0;background:var(--blue-soft);border:2px solid var(--blue);border-radius:0 18px 0 0}
+.q.tl{left:0;top:0;border-radius:18px 0 0 0}.q.bl{left:0;bottom:0;border-radius:0 0 0 18px}.q.br{right:0;bottom:0;border-radius:0 0 18px 0}
+.ax{position:absolute;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.ax.x{left:90px;right:40px;bottom:36px;display:flex;justify-content:space-between}
+.ax.y{left:-118px;top:250px;transform:rotate(-90deg);width:300px;display:flex;justify-content:space-between}
+.qt{position:absolute;right:16px;top:14px;font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.t{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;box-shadow:0 8px 18px -10px rgba(20,20,40,.25);white-space:nowrap}
+.t i{width:10px;height:10px;border-radius:50%;background:#c9c5bb}
+.t.hot{background:var(--blue);color:#fff;border-color:var(--blue);font-size:15px;padding:11px 16px;box-shadow:0 14px 28px -10px rgba(44,111,255,.6)}
+.t.hot i{background:#fff}
+.t.ok i{background:var(--blue)}
+</style></head><body>
+<div class="card abs board">
+  <div class="plot">
+    <div class="q tl"></div><div class="q tr"><span class="qt">Start here</span></div><div class="q bl"></div><div class="q br"></div>
+    <span class="t hot" style="left:340px;top:52px"><i></i>Sending invoices</span>
+    <span class="t ok" style="left:380px;top:158px"><i></i>Payment reminders</span>
+    <span class="t ok" style="left:300px;top:108px"><i></i>Booking confirmations</span>
+    <span class="t" style="left:40px;top:60px"><i></i>Custom quotes</span>
+    <span class="t" style="left:90px;top:150px"><i></i>Hiring</span>
+    <span class="t" style="left:330px;top:290px"><i></i>Yearly insurance renewal</span>
+    <span class="t" style="left:50px;top:320px"><i></i>Office move</span>
+  </div>
+  <div class="ax x"><span>Hard to automate</span><span>Easy to automate</span></div>
+  <div class="ax y"><span>Rarely</span><span>Every week</span></div>
+</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

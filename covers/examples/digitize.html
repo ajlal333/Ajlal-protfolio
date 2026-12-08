@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.pad{left:90px;top:150px;width:320px;height:380px;border-radius:10px;background:#fffdf4;box-shadow:0 30px 50px -24px rgba(60,40,20,.35);transform:rotate(-5deg);padding:36px 28px 20px 46px;
+background-image:repeating-linear-gradient(#fffdf4 0 31px,#d7e3f5 31px 32px);font-family:"Bradley Hand","Marker Felt","Chalkboard SE",cursive;color:#29406b}
+.pad::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f3b1a8}
+.pad p{font-size:18px;line-height:32px;white-space:nowrap}
+.pad s{color:#9aa}
+.ring{position:absolute;top:-10px;width:16px;height:26px;border-radius:8px;border:3px solid #9a958a;background:transparent}
+.sticky{left:330px;top:110px;width:160px;height:150px;background:#ffe48a;padding:18px 16px;transform:rotate(7deg);box-shadow:0 18px 28px -14px rgba(0,0,0,.3);font-family:"Bradley Hand","Marker Felt",cursive;font-size:17px;line-height:1.3;color:#5b4300}
+.sticky2{left:250px;top:440px;width:150px;height:110px;background:#ffd1dc;padding:16px;transform:rotate(-6deg);box-shadow:0 18px 28px -14px rgba(0,0,0,.3);font-family:"Bradley Hand","Marker Felt",cursive;font-size:16px;line-height:1.3;color:#6b2238}
+.tbl{left:640px;top:160px;width:480px;padding:0;overflow:hidden}
+.tbl .top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:left;padding:12px 22px 8px}
+td{padding:12px 22px;border-top:1px solid var(--line);font-weight:600}
+td .tag{font-size:10px;padding:3px 8px}
+</style></head><body>
+<div class="abs pad">
+  <span class="ring" style="left:70px"></span><span class="ring" style="left:150px"></span><span class="ring" style="left:230px"></span>
+  <p>Jones - boiler Tue?? call back</p>
+  <p>Mrs Ahmed paid cash <s>$90</s> $95</p>
+  <p>Park Rd - quote sent</p>
+  <p>Hughes - fence, chase</p>
+  <p>Lee - new tap, Thurs 2pm</p>
+  <p>Ahmed again - leak</p>
+</div>
+<div class="abs sticky">Who did the Elm St job??<br><br>ring Kev</div>
+<div class="abs sticky2">Invoice Patel!!<br>(last week)</div>
+<svg class="wire"><path d="M500 350 C 540 350, 560 350, 610 350" stroke="#2c6fff" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/><path d="M604 338 l14 12 -14 12" stroke="#2c6fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card abs tbl">
+  <div class="top"><b style="font-size:17px">Jobs</b><span class="tag green">One place</span></div>
+  <table>
+    <tr><th>Customer</th><th>Job</th><th>Status</th></tr>
+    <tr><td>Jones</td><td>Boiler check</td><td><span class="tag blue">Call back</span></td></tr>
+    <tr><td>Ahmed</td><td>Leak repair</td><td><span class="tag green">Paid</span></td></tr>
+    <tr><td>Hughes</td><td>Fence</td><td><span class="tag amber">Quote sent</span></td></tr>
+    <tr><td>Lee</td><td>New tap</td><td><span class="tag blue">Thu 2 pm</span></td></tr>
+    <tr><td>Patel</td><td>Boiler service</td><td><span class="tag red">Invoice due</span></td></tr>
+  </table>
+</div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

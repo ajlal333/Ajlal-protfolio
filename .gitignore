@@ -8,3 +8,7 @@ github-projects/
 .claude/skills/
 __pycache__/
 lib/blog-shell.generated.mjs
+
+# Blog cover scratch (see covers/README.md)
+covers/new/
+covers/out/

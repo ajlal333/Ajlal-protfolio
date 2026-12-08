@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.day{left:80px;top:80px;width:470px;padding:26px 28px}
+.day .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.slot{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot time{font-size:14px;font-weight:800;color:var(--soft)}
+.appt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--cream2);border-left:4px solid #cfcabd}
+.appt b{font-size:15px}.appt small{display:block;font-size:12px;color:var(--muted)}
+.appt.ok{background:var(--green-soft);border-left-color:var(--green)}
+.appt.wait{background:var(--blue-soft);border-left-color:var(--blue)}
+.appt .tag{font-size:11px;padding:4px 9px}
+.phone{left:690px;top:70px;height:480px;width:300px;transform:rotate(-3deg)}
+</style></head><body>
+<div class="card abs day">
+  <div class="top"><div class="h">Tomorrow</div><span class="eye">Viewings</span></div>
+  <div class="slot"><time>9:30</time><div class="appt ok"><div><b>4 Mill Lane</b><small>Jordan Lee</small></div><span class="tag green">Confirmed</span></div></div>
+  <div class="slot"><time>11:00</time><div class="appt ok"><div><b>Flat 9, Riverside</b><small>Sam Okafor</small></div><span class="tag green">Confirmed</span></div></div>
+  <div class="slot"><time>14:00</time><div class="appt wait"><div><b>22 Oak Avenue</b><small>Priya Shah</small></div><span class="tag blue">Reminder sent</span></div></div>
+  <div class="slot"><time>16:30</time><div class="appt ok"><div><b>7 Station Road</b><small>Alex Moreno</small></div><span class="tag green">Confirmed</span></div></div>
+</div>
+<svg class="wire"><path d="M556 330 C 610 330, 630 300, 690 300" stroke="#2c6fff" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/></svg>
+<div class="phone abs"><div class="screen"><div class="notch"></div>
+  <div class="ph-head"><div class="av">A</div><b>Your estate agent</b></div>
+  <div class="thread">
+    <div class="when">Today 6:00 pm</div>
+    <div class="bub">Hi Jordan, a reminder of your viewing at <b>4 Mill Lane</b> tomorrow at 9:30.<br><br>Reply <b>C</b> to confirm or <b>R</b> to rearrange.</div>
+    <div class="bub me">C</div>
+    <div class="bub">Thanks, you're confirmed. See you there.</div>
+  </div>
+</div></div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

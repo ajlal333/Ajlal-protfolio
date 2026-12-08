@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><style>
+.props{position:absolute;left:76px;top:168px;width:300px;padding:22px}
+.props h4,.cal h4{font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+.prop{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.prop:first-of-type{border-top:0}
+.home{width:40px;height:40px;border-radius:12px;background:var(--cream2);display:grid;place-items:center;flex:none}
+.prop b{display:block;font-size:16px}.prop small{font-size:13px;color:var(--muted)}
+.prop .tag{margin-left:auto;font-size:11px;padding:4px 9px}
+.cal{position:absolute;left:396px;top:178px;width:330px;padding:24px;z-index:1}
+.cal .m{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cal .m b{font-size:22px}.cal .m span{font-size:13px;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.grid i{font-style:normal;font-size:11px;font-weight:800;color:var(--soft);padding-bottom:4px}
+.grid span{height:34px;display:grid;place-items:center;font-size:14px;font-weight:600;color:#444;border-radius:10px;position:relative}
+.grid span.mute{color:#c9c5bb}
+.grid span.due{background:var(--blue);color:#fff;font-weight:900;box-shadow:0 0 0 5px var(--blue-soft)}
+.grid span.rem::after{content:"";position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.legend{display:flex;gap:16px;margin-top:16px;font-size:12px;font-weight:700;color:var(--muted)}
+.legend em{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.phone{position:absolute;right:96px;top:72px;height:468px;width:300px;transform:rotate(-3deg)}
+.head{padding:50px 20px 12px;text-align:center;background:#fff;border-bottom:1px solid var(--line)}
+.head .av{width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue);font-weight:900}
+.head b{font-size:14px}
+.thread{padding:16px 14px;display:grid;gap:10px}
+.when{font-size:11px;font-weight:800;color:var(--soft);text-align:center;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.bub{max-width:86%;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.4}
+.bub a{color:var(--blue);font-weight:800;text-decoration:none}
+.paid{margin-top:6px;display:flex;align-items:center;gap:8px;justify-content:center;padding:11px;border-radius:14px;background:var(--green-soft);color:var(--green);font-size:14px;font-weight:800}
+</style></head><body>
+<div class="card props">
+  <h4>Your properties</h4>
+  <div class="prop"><div class="home"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="#2c2926"/></svg></div><div><b>Flat 2</b><small>Due on the 1st</small></div><span class="tag green">Paid</span></div>
+  <div class="prop"><div class="home"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="#2c2926"/></svg></div><div><b>12 Park Road</b><small>Due on the 5th</small></div><span class="tag amber">Reminded</span></div>
+  <div class="prop"><div class="home"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="#2c2926"/></svg></div><div><b>Unit 7</b><small>Due on the 15th</small></div><span class="tag blue">Scheduled</span></div>
+</div>
+<div class="card cal">
+  <div class="m"><b>Rent due</b><span>This month</span></div>
+  <div class="grid">
+    <i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i>
+    <span class="mute">25</span><span class="mute">26</span><span class="mute">27</span><span class="rem">28</span><span class="mute">29</span><span class="mute">30</span><span class="due">1</span>
+    <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+    <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+  </div>
+  <div class="legend"><span><em style="background:var(--amber)"></em>Reminder sent</span><span><em style="background:var(--blue)"></em>Rent due</span></div>
+</div>
+<div class="phone"><div class="screen"><div class="notch"></div>
+  <div class="head"><div class="av">L</div><b>Your letting agent</b></div>
+  <div class="thread">
+    <div class="when">3 days before</div>
+    <div class="bub">Hi Sam, a friendly reminder that rent for Flat 2 is due on the 1st.</div>
+    <div class="when">Due date</div>
+    <div class="bub">Rent for Flat 2 is due today. <a>Pay here</a></div>
+    <div class="paid"><span class="check" style="width:20px;height:20px;font-size:11px">&#10003;</span>Paid. Reminders stopped.</div>
+  </div>
+</div></div>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../kit.css"><style>
+.board{left:70px;top:110px;width:1060px;height:400px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.col{background:rgba(243,240,232,.75);border-radius:24px;padding:18px;border:1px solid var(--line)}
+.col .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.col .hd b{font-size:15px}
+.col .hd span{font-size:12px;font-weight:800;color:var(--soft);background:#fff;border-radius:99px;padding:3px 10px}
+.deal{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 10px 22px -16px rgba(20,20,40,.3)}
+.deal b{display:block;font-size:15px}.deal small{font-size:12px;color:var(--muted)}
+.deal .amt{float:right;font-weight:900;font-size:15px}
+.deal.ghost{opacity:.5;border-style:dashed;box-shadow:none}
+.deal.hot{border:2px solid var(--green);box-shadow:0 0 0 6px var(--green-soft),0 20px 40px -18px rgba(18,128,92,.45);transform:rotate(-2deg)}
+.deal.new{border:2px solid var(--blue);box-shadow:0 0 0 6px var(--blue-soft),0 20px 40px -18px rgba(44,111,255,.4)}
+.deal .meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:800}
+</style></head><body>
+<div class="abs board">
+  <div class="col">
+    <div class="hd"><b>Quoted</b><span>3</span></div>
+    <div class="deal"><span class="amt">$2,450</span><b>Fence replacement</b><small>Dan Hughes</small></div>
+    <div class="deal"><span class="amt">$380</span><b>Gutter clean</b><small>Mrs Ahmed</small></div>
+    <div class="deal ghost"><span class="amt">$1,100</span><b>Kitchen tiling</b><small>Sam Lee</small></div>
+  </div>
+  <div class="col">
+    <div class="hd"><b>Won</b><span>1</span></div>
+    <div class="deal hot"><span class="amt">$1,100</span><b>Kitchen tiling</b><small>Sam Lee</small><div class="meta" style="color:var(--green)"><span class="chk">&#10003;</span>Accepted 10:14 am</div></div>
+  </div>
+  <div class="col">
+    <div class="hd"><b>Invoiced</b><span>5</span></div>
+    <div class="deal new"><span class="amt">$330</span><b>Deposit, kitchen tiling</b><small>Sam Lee</small><div class="meta" style="color:var(--blue)"><span class="dot" style="background:var(--blue)"></span>Sent 10:15 am &middot; same day</div></div>
+    <div class="deal"><span class="amt">$640</span><b>Boiler service</b><small>Harbour Cafe</small></div>
+    <div class="deal"><span class="amt">$210</span><b>Tap repair</b><small>J. Okafor</small></div>
+  </div>
+</div>
+<svg class="wire"><path d="M660 230 C 700 230, 720 220, 778 216" stroke="#2c6fff" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" fill="none"/></svg>
+<div class="mark"><i>LF</i>LogicFolds</div>
+</body></html>
