@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Render a hand-drawn HTML/CSS blog cover to the two image files the blog uses.
 
-    python3 scripts/render-cover.py covers/new/<slug>.html <slug> "<alt text>"
+    python3 scripts/render-cover.py covers/new/<slug>.html <slug> "<alt text>" [--upload]
 
 Writes covers/out/<slug>.webp (1600x840, the page image) and
-covers/out/<slug>.jpg (1200x630, the og:image twin), then writes
-covers/out/<slug>.sql: one statement for the Supabase connector's execute_sql
-that hands both images to public.attach_cover(), which uploads them to the
-blog-images bucket and sets posts.image / posts.image_alt.
+covers/out/<slug>.jpg (1200x630, the og:image twin). Look at the JPEG first.
+
+--upload sends both to the attach-cover Edge Function, which puts them in the
+blog-images bucket and sets posts.image / posts.image_alt. It needs
+COVER_UPLOAD_SECRET in the environment (set on the blog routine).
+
+Without --upload it also writes covers/out/<slug>.sql: one
+`select public.attach_cover(...)` statement that does the same through the
+Supabase connector's execute_sql (about 150 KB, so prefer --upload).
 
 Needs Google Chrome (or Chromium) and Pillow. The cover must be 1200x630 CSS
 pixels and link ../base.css and ../kit.css (see covers/README.md).
@@ -18,9 +23,14 @@ import re
 import shutil
 import subprocess
 import sys
+import json
 import tempfile
+import urllib.error
+import urllib.request
 
 from PIL import Image
+
+UPLOAD_URL = 'https://caefslijpwsnmnumvxie.supabase.co/functions/v1/attach-cover'
 
 CHROME_CANDIDATES = [
     os.environ.get('CHROME_PATH', ''),
@@ -44,9 +54,11 @@ def sql_literal(value):
 
 
 def main():
-    if len(sys.argv) != 4:
+    args = [a for a in sys.argv[1:] if a != '--upload']
+    upload = '--upload' in sys.argv[1:]
+    if len(args) != 3:
         sys.exit(__doc__)
-    html, slug, alt = sys.argv[1], sys.argv[2], sys.argv[3].strip()
+    html, slug, alt = args[0], args[1], args[2].strip()
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
         sys.exit(f'bad slug: {slug}')
     if not 10 <= len(alt) <= 300:
@@ -74,13 +86,30 @@ def main():
     im.resize((1200, 630), Image.LANCZOS).save(jpg, 'JPEG', quality=86, optimize=True, progressive=True)
 
     b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
+    kb = lambda p: os.path.getsize(p) // 1024
+    print(f'{webp} {kb(webp)} KB\n{jpg} {kb(jpg)} KB')
+
+    if upload:
+        secret = os.environ.get('COVER_UPLOAD_SECRET', '').strip()
+        if not secret:
+            sys.exit('COVER_UPLOAD_SECRET is not set; run without --upload and use the .sql file')
+        req = urllib.request.Request(
+            UPLOAD_URL, method='POST',
+            data=json.dumps({'slug': slug, 'alt': alt, 'webp_b64': b64(webp), 'jpg_b64': b64(jpg)}).encode(),
+            headers={'Content-Type': 'application/json', 'x-cover-secret': secret})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as res:
+                print('attached:', res.read().decode())
+        except urllib.error.HTTPError as e:
+            sys.exit(f'upload failed: HTTP {e.code} {e.read().decode()[:300]}')
+        return
+
     sql = (f'select public.attach_cover({sql_literal(slug)}, {sql_literal(alt)}, '
            f'{sql_literal(b64(webp))}, {sql_literal(b64(jpg))});\n')
     sql_path = os.path.join(out, f'{slug}.sql')
     with open(sql_path, 'w') as f:
         f.write(sql)
-    kb = lambda p: os.path.getsize(p) // 1024
-    print(f'{webp} {kb(webp)} KB\n{jpg} {kb(jpg)} KB\n{sql_path} {kb(sql_path)} KB')
+    print(f'{sql_path} {kb(sql_path)} KB')
 
 
 if __name__ == '__main__':

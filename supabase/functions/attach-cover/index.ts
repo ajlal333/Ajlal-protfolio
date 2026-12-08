@@ -1,7 +1,9 @@
 // attach-cover: moves a blog cover queued by public.attach_cover() into the
 // public blog-images bucket and sets posts.image / posts.image_alt.
-// Called only by pg_net from the database, with x-cover-secret (stored in
-// Vault as cover_upload_secret); this function keeps only its SHA-256 hash.
+// Called by pg_net from the database (slug only) or by
+// scripts/render-cover.py --upload (slug, alt and both images), always with
+// x-cover-secret: stored in Vault as cover_upload_secret and in the blog
+// routine's environment as COVER_UPLOAD_SECRET. Only its SHA-256 hash is here.
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
@@ -20,7 +22,8 @@ Deno.serve(async (req) => {
   if ((await sha256(req.headers.get('x-cover-secret') ?? '')) !== SECRET_SHA256) {
     return new Response('forbidden', { status: 403 });
   }
-  const { slug } = await req.json().catch(() => ({}));
+  const body = await req.json().catch(() => ({}));
+  const { slug } = body;
   if (typeof slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
     return new Response('bad slug', { status: 400 });
   }
@@ -28,6 +31,21 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
     auth: { persistSession: false },
   });
+
+  // Direct upload (scripts/render-cover.py --upload): queue the images here,
+  // then process them exactly like a row queued by public.attach_cover().
+  if (typeof body.webp_b64 === 'string' && typeof body.jpg_b64 === 'string') {
+    const alt = typeof body.alt === 'string' ? body.alt.trim() : '';
+    if (alt.length < 10 || alt.length > 300) return new Response('alt must be 10-300 characters', { status: 400 });
+    if (body.webp_b64.length > 2_800_000 || body.jpg_b64.length > 2_800_000) return new Response('image larger than 2 MB', { status: 413 });
+    const { data: post } = await db.from('posts').select('slug').eq('slug', slug).maybeSingle();
+    if (!post) return new Response(`no post with slug ${slug}`, { status: 404 });
+    const { error } = await db.from('cover_uploads').upsert({
+      slug, image_alt: alt, webp_b64: body.webp_b64, jpg_b64: body.jpg_b64,
+      status: 'pending', error: null, updated_at: new Date().toISOString(),
+    });
+    if (error) return new Response(error.message, { status: 500 });
+  }
   const fail = async (error: string) => {
     await db.from('cover_uploads').update({ status: 'error', error, updated_at: new Date().toISOString() }).eq('slug', slug);
     return new Response(error, { status: 500 });

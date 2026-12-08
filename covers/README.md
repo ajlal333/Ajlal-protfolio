@@ -18,18 +18,22 @@ an image. No AI image generation, and no label or caption drawn on the image
    </body></html>
    ```
 
-2. Render it and check the result by opening `covers/out/<slug>.jpg`:
+2. Render it, then open `covers/out/<slug>.jpg` and look at it. Fix anything
+   clipped, overlapping or empty and render again:
 
    ```bash
    python3 scripts/render-cover.py covers/new/<slug>.html <slug> "<alt text>"
    ```
 
-3. Run the SQL in `covers/out/<slug>.sql` through the Supabase connector's
-   `execute_sql`. `public.attach_cover()` uploads `<slug>.webp` and `<slug>.jpg`
-   to the `blog-images` bucket and sets `posts.image` and `posts.image_alt`.
-   A few seconds later,
-   `select status, error from public.cover_uploads where slug = '<slug>'`
-   should say `done`.
+3. Attach it to the post: run the same command with `--upload`. It sends both
+   files to the `attach-cover` Edge Function, which uploads `<slug>.webp` and
+   `<slug>.jpg` to the `blog-images` bucket and sets `posts.image` and
+   `posts.image_alt`. It needs `COVER_UPLOAD_SECRET` in the environment (the
+   blog routine has it). Without the secret, run the command without
+   `--upload` and pass `covers/out/<slug>.sql` (one
+   `select public.attach_cover(...)`) to the Supabase connector's
+   `execute_sql`; check it with
+   `select status, error from public.cover_uploads where slug = '<slug>'`.
 
 `covers/new/` and `covers/out/` are scratch and gitignored.
 
