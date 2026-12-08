@@ -1752,8 +1752,8 @@ h1 {
 
 .home-blog-visual {
   min-height: 270px;
-  padding: 18px;
-  background: #111a2b;
+  overflow: hidden;
+  background: #fcfbf3;
 }
 
 .home-blog-visual img {
@@ -1906,8 +1906,8 @@ h1 {
   }
 
   .home-blog-visual {
-    min-height: 190px;
-    padding: 10px;
+    min-height: 0;
+    aspect-ratio: 40 / 21;
   }
 
   .home-blog-body,
@@ -3122,4 +3122,214 @@ h1 {
 
 .home-footer-links a:hover {
   color: var(--blue);
+}
+
+/* ---- Problem-first homepage: three-step flow cards and industry chooser. ---- */
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  padding: 7px 14px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flow-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.045);
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    border-color 250ms ease;
+}
+
+.flow-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(44, 111, 255, 0.34);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.11);
+}
+
+.flow-tag {
+  align-self: flex-start;
+  padding: 5px 11px;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #fff1ef;
+  border-radius: 999px;
+}
+
+.flow-card h3 {
+  margin: 16px 0 18px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.flow-steps {
+  display: grid;
+  gap: 0;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow;
+}
+
+.flow-steps li {
+  position: relative;
+  padding: 0 0 14px 38px;
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.35;
+  counter-increment: flow;
+}
+
+.flow-steps li::before {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  content: counter(flow);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+  background: #eef4ff;
+  border-radius: 50%;
+}
+
+.flow-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 24px;
+  bottom: 2px;
+  left: 11px;
+  width: 2px;
+  content: "";
+  background: #dbe6ff;
+}
+
+.flow-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.flow-steps li:last-child::before {
+  color: var(--white);
+  background: var(--blue);
+}
+
+.card-link {
+  margin-top: auto;
+  color: var(--blue);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.card-link:hover,
+.card-link:focus-visible {
+  color: var(--blue-dark);
+  text-decoration: underline;
+}
+
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.industry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.045);
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    border-color 250ms ease;
+}
+
+.industry-card:hover,
+.industry-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(44, 111, 255, 0.34);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.11);
+}
+
+.industry-card > span {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.industry-card strong {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.industry-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.industry-card b {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--blue);
+}
+
+@media (max-width: 1080px) {
+  .flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .flow-grid,
+  .industry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .industry-card {
+    padding: 24px;
+  }
+
+  .industry-card strong {
+    font-size: 22px;
+  }
 }

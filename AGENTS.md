@@ -8,6 +8,7 @@ Working context for coding agents. This is the current source of truth for the p
 - **Audience:** physical, non-technical businesses (home service companies, real estate agencies) that lose time moving information between sales and accounting systems. Not IT support teams.
 - **Offer ladder (use these exact names, no others):** "Free Automation Audit" (30-minute call plus a one-page plan of the three automations that would save the most time), "First Automation" (USD 1,200, delivered in 2 weeks), "Monthly Support" (USD 250 per month: monitoring, fixes, small changes).
 - **Primary CTA everywhere:** "Book a free automation audit", which opens the booking dialog.
+- **Homepage structure:** problem first, little text. Right after the hero (one-line lede plus three fact chips), `#services` shows six problems as three-step flow cards (problem tag, result, steps, "Read more" to a blog article), then `#industries` sends visitors to the home service or real estate page. Pricing doubles as the process (there is no separate process section). Prefer short flows and chips over paragraphs.
 - **Homepage language:** describe results, not technology. Never use agentic, HITL, MCP, RAG, grounding, evaluators or nodes on the homepage, and name CRM, accounting and tools (Odoo, Zoho, custom-built) only in "Works with your tools". Technical detail belongs in the capabilities PDF. Mention no location.
 - **Retired offer:** `/opportunity-sprint/` still works so old links do not break, but nothing links to it, it is out of the sitemap, and it carries `noindex`.
 - **Founder:** Muhammad Ajlal Haider, 4+ years. Keep the years number identical on the site and in the PDF (`scripts/build-credentials.py`).
@@ -66,7 +67,7 @@ Production needs none of this; all env vars are set in Netlify.
 | Analytics | `src/analytics.js` (env-gated PostHog, US host, CDN-loaded, off on localhost). `track()` sends `booking_opened`, `booking_submitted`, `capabilities_pdf_opened` and `blog_signup_submitted` with no form contents. Visiting any page with `?internal=1` stops tracking in that browser (localStorage `lf_internal`); `?internal=0` undoes it. |
 | Shared nav | `src/nav.js` |
 | AI answer engines | `/llms.txt` and `/llms-full.txt` (llmstxt.org format) served by `netlify/functions/llms.js` and `llms-full.js` from `lib/llms-render.mjs`, so new articles appear without a deploy. `robots.txt` (written by `scripts/build-blog-shell.mjs`) names the AI crawlers explicitly as allowed. Blog sections whose heading ends in `?` become FAQPage data automatically. |
-| Search landing pages | `lib/landing-pages.mjs` (copy + `relatedLandingPage`) rendered by `renderLandingPage` in `lib/blog-render.mjs` into static `dist/<slug>/index.html` during `scripts/build-blog-shell.mjs`: `/home-service-automation/`, `/real-estate-automation/`, `/zoho-automation/`, `/odoo-automation/`, `/about/`. Listed in the sitemap. Editing them needs a deploy. |
+| Search landing pages | `lib/landing-pages.mjs` (copy + `relatedLandingPage`) rendered by `renderLandingPage` in `lib/blog-render.mjs` into static `dist/<slug>/index.html` during `scripts/build-blog-shell.mjs`: `/home-service-automation/`, `/real-estate-automation/`, `/zoho-automation/`, `/odoo-automation/`, `/about/`. Listed in the sitemap. Editing them needs a deploy. The two industry pages (`niche: true`) open with their own problem cards, each linking to a blog article, and never promote each other. `/home-services` and `/real-estate` 301 to them. |
 | Schema | `supabase/schema.sql`, `supabase/README.md` |
 | Assets | `public/` (favicon, og-cover, workflow demo preview, `founder.jpg`, `LogicFolds_Credentials.pdf`, self-hosted `fonts/`) |
 | Capabilities PDF | `python3 scripts/build-credentials.py` (needs `reportlab` only) writes `public/LogicFolds_Credentials.pdf`; the nav item is called "Capabilities" |
@@ -77,6 +78,7 @@ Production needs none of this; all env vars are set in Netlify.
 
 Posts live in a Supabase `posts` table and are server-rendered per request by Netlify Functions. Publishing is an `INSERT`: no git commit, no deploy. URLs are `/blog/` and `/blog/posts/<slug>/`.
 
+- Covers: each business-owner post has a hand-drawn HTML/CSS illustration (no AI images, no label drawn on the image, a different layout per post) stored in the public Supabase Storage bucket `blog-images` as `<slug>.webp` (page) plus a `<slug>.jpg` twin that `og:image` uses. `posts.image` holds the WebP URL. Uploading needs `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`.
 - Articles ship full HTML with OG tags and BlogPosting JSON-LD. Never move rendering into the browser; that breaks crawlers and link previews.
 - RLS: the `anon` key reads only `status='published' AND published<=today`. Writes need `service_role`, server-side only.
 - If Supabase is unconfigured, paused or down, the functions serve `content/blog-posts.json` and drop the CDN TTL to 60s. Preserve this fallback.

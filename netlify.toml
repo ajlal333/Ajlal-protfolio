@@ -52,3 +52,14 @@
   to = "/.netlify/functions/llms-full"
   status = 200
   force = true
+
+# Short industry addresses point at the industry pages.
+[[redirects]]
+  from = "/home-services"
+  to = "/home-service-automation/"
+  status = 301
+
+[[redirects]]
+  from = "/real-estate"
+  to = "/real-estate-automation/"
+  status = 301
