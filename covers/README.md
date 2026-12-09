@@ -25,15 +25,24 @@ an image. No AI image generation, and no label or caption drawn on the image
    python3 scripts/render-cover.py covers/new/<slug>.html <slug> "<alt text>"
    ```
 
-3. Attach it to the post: run the same command with `--upload`. It sends both
-   files to the `attach-cover` Edge Function, which uploads `<slug>.webp` and
-   `<slug>.jpg` to the `blog-images` bucket and sets `posts.image` and
-   `posts.image_alt`. It needs `COVER_UPLOAD_SECRET` in the environment (the
-   blog routine has it). Without the secret, run the command without
-   `--upload` and pass `covers/out/<slug>.sql` (one
-   `select public.attach_cover(...)`) to the Supabase connector's
-   `execute_sql`; check it with
-   `select status, error from public.cover_uploads where slug = '<slug>'`.
+3. Attach it to the post:
+
+   ```bash
+   python3 scripts/render-cover.py covers/new/<slug>.html <slug> "<alt text>" --push
+   ```
+
+   This commits the two files to branch `claude/cover-<slug>` (with
+   `[skip netlify]`, so no deploy), pushes it, and prints one
+   `select public.attach_cover_from_repo(...)` statement. Run that statement,
+   unchanged, through the Supabase connector's `execute_sql`. The
+   `attach-cover` Edge Function then fetches the files from GitHub at that
+   commit, uploads `<slug>.webp` and `<slug>.jpg` to the `blog-images` bucket
+   and sets `posts.image` and `posts.image_alt`. A few seconds later
+   `select status, error from public.cover_uploads where slug = '<slug>'`
+   should say `done`.
+
+   On a machine with `COVER_UPLOAD_SECRET` set you can use `--upload` instead,
+   which sends the files straight to the Edge Function.
 
 `covers/new/` and `covers/out/` are scratch and gitignored.
 

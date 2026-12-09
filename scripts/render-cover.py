@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Render a hand-drawn HTML/CSS blog cover to the two image files the blog uses.
 
-    python3 scripts/render-cover.py covers/new/<slug>.html <slug> "<alt text>" [--upload]
+    python3 scripts/render-cover.py covers/new/<slug>.html <slug> "<alt text>" [--push | --upload]
 
 Writes covers/out/<slug>.webp (1600x840, the page image) and
 covers/out/<slug>.jpg (1200x630, the og:image twin). Look at the JPEG first.
+
+--push (used by the blog routine, needs no secret) commits the two files to
+branch claude/cover-<slug> with [skip netlify], pushes it, and prints one
+`select public.attach_cover_from_repo(...)` statement. Run that through the
+Supabase connector's execute_sql: the attach-cover Edge Function fetches the
+files from GitHub at that commit, uploads them and sets posts.image.
 
 --upload sends both to the attach-cover Edge Function, which puts them in the
 blog-images bucket and sets posts.image / posts.image_alt. It needs
@@ -53,9 +59,34 @@ def sql_literal(value):
     return "'" + value.replace("'", "''") + "'"
 
 
+def git(*args):
+    return subprocess.run(['git', *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def push_to_branch(slug, alt, webp, jpg):
+    branch = f'claude/cover-{slug}'
+    start = git('rev-parse', '--abbrev-ref', 'HEAD')
+    if start == 'HEAD':  # detached checkout (cloud sandboxes): return to the commit
+        start = git('rev-parse', 'HEAD')
+    git('checkout', '-B', branch)
+    try:
+        git('add', '-f', webp, jpg)
+        git('-c', 'user.name=LogicFolds blog routine', '-c', 'user.email=ajlal@logicfolds.com',
+            'commit', '-m', f'Blog cover for {slug} [skip netlify]', '--', webp, jpg)
+        sha = git('rev-parse', 'HEAD')
+        git('push', '-u', 'origin', branch)
+    finally:
+        git('checkout', start)
+    print(f'pushed {branch} at {sha}')
+    print('Run this through the Supabase connector execute_sql:')
+    print(f'select public.attach_cover_from_repo({sql_literal(slug)}, {sql_literal(alt)}, {sql_literal(sha)});')
+
+
 def main():
-    args = [a for a in sys.argv[1:] if a != '--upload']
+    flags = {'--upload', '--push'}
+    args = [a for a in sys.argv[1:] if a not in flags]
     upload = '--upload' in sys.argv[1:]
+    push = '--push' in sys.argv[1:]
     if len(args) != 3:
         sys.exit(__doc__)
     html, slug, alt = args[0], args[1], args[2].strip()
@@ -67,7 +98,7 @@ def main():
     if not os.path.exists(html):
         sys.exit(f'missing {html}')
 
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'covers', 'out')
+    out = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'covers', 'out'))
     os.makedirs(out, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, 'cover@2x.png')
@@ -88,6 +119,10 @@ def main():
     b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
     kb = lambda p: os.path.getsize(p) // 1024
     print(f'{webp} {kb(webp)} KB\n{jpg} {kb(jpg)} KB')
+
+    if push:
+        push_to_branch(slug, alt, webp, jpg)
+        return
 
     if upload:
         secret = os.environ.get('COVER_UPLOAD_SECRET', '').strip()
